@@ -43,6 +43,10 @@ Each item includes:
 2. **Open `index.html`** in your web browser
 3. **Start filtering!** Use search, dropdowns, and price slider
 
+## 🧪 Tests
+
+Run `node --test` with Node.js 18 or later. No dependencies or build step are needed.
+
 ## 🎯 How to Use
 
 ### Search
