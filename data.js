@@ -21,12 +21,14 @@ const PRODUCTS_DATA = [
     { name: 'Blueberry', type: 'Fruit', color: 'Purple', emoji: '🫐', price: 4.99, calories: 57, vitaminC: 9.7 },
     { name: 'Plum', type: 'Fruit', color: 'Purple', emoji: '🍑', price: 1.79, calories: 46, vitaminC: 9.5 },
 
+    // Fruits - Green
+    { name: 'Kiwi', type: 'Fruit', color: 'Green', emoji: '🥝', price: 1.49, calories: 61, vitaminC: 92.7 },
+
     // Vegetables - Green
     { name: 'Broccoli', type: 'Vegetable', color: 'Green', emoji: '🥦', price: 2.49, calories: 34, vitaminC: 89 },
     { name: 'Spinach', type: 'Vegetable', color: 'Green', emoji: '🥬', price: 1.99, calories: 23, vitaminC: 8.4 },
     { name: 'Lettuce', type: 'Vegetable', color: 'Green', emoji: '🥬', price: 1.49, calories: 15, vitaminC: 3.7 },
     { name: 'Cucumber', type: 'Vegetable', color: 'Green', emoji: '🥒', price: 0.99, calories: 16, vitaminC: 2.8 },
-    { name: 'Kiwi', type: 'Vegetable', color: 'Green', emoji: '🥝', price: 1.49, calories: 61, vitaminC: 92.7 },
     { name: 'Peas', type: 'Vegetable', color: 'Green', emoji: '🫛', price: 2.19, calories: 81, vitaminC: 40 },
 
     // Vegetables - Red

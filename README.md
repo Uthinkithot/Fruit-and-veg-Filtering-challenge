@@ -7,7 +7,7 @@ A fully functional, real-time filtering web application for discovering and filt
 - **Real-Time Search**: Instantly filter fruits and vegetables by name
 - **Type Filtering**: Filter by Fruit or Vegetable categories
 - **Color Filtering**: Find produce by color (Red, Green, Yellow, Orange, Purple, White, Brown)
-- **Price Filtering**: Interactive price range slider ($0 - $5)
+- **Price Filtering**: Interactive price range slider (up to at least $5, or the highest product price)
 - **Clear Filters**: One-click button to reset all filters
 - **Live Results Counter**: See how many items match your filters
 - **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
@@ -20,11 +20,11 @@ A fully functional, real-time filtering web application for discovering and filt
 - **index.html** - Main structure and markup
 - **styles.css** - Complete styling with responsive design
 - **app.js** - Real-time filtering logic using ES6 classes
-- **data.js** - Database of 34 fresh produce items
+- **data.js** - Database of 35 fresh produce items
 - **README.md** - Documentation
 
 ### Product Database
-34 unique items including:
+35 unique items including:
 - **Fruits**: Apple, Strawberry, Watermelon, Banana, Orange, Grape, and more
 - **Vegetables**: Broccoli, Spinach, Carrot, Tomato, Mushroom, and more
 
@@ -142,7 +142,7 @@ This project demonstrates:
 
 ## 📄 License
 
-Free to use for personal and commercial projects.
+Licensed under the GNU General Public License v3.0; see [LICENSE](LICENSE).
 
 ## 🙌 Credits
 
