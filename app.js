@@ -7,8 +7,13 @@ class FruitVegFilter {
 
     init() {
         this.cacheElements();
+        const step = Number(this.priceFilter.step);
+        const highestPrice = Math.max(Number(this.priceFilter.max), ...this.products.map(product => product.price));
+        this.priceFilter.max = String(Math.ceil(highestPrice / step) * step);
+        this.priceFilter.value = this.priceFilter.max;
+        this.priceValue.textContent = this.priceFilter.value;
         this.attachEventListeners();
-        this.render();
+        this.applyFilters();
     }
 
     cacheElements() {
@@ -62,10 +67,9 @@ class FruitVegFilter {
         this.searchInput.value = '';
         this.typeFilter.value = '';
         this.colorFilter.value = '';
-        this.priceFilter.value = '5';
-        this.priceValue.textContent = '5';
-        this.filteredProducts = [...this.products];
-        this.render();
+        this.priceFilter.value = this.priceFilter.max;
+        this.priceValue.textContent = this.priceFilter.value;
+        this.applyFilters();
     }
 
     getColorStyle(color) {
@@ -78,31 +82,41 @@ class FruitVegFilter {
             'White': '#ecf0f1',
             'Brown': '#795548'
         };
-        return colorMap[color] || '#bdc3c7';
+        return Object.prototype.hasOwnProperty.call(colorMap, color) ? colorMap[color] : '#bdc3c7';
+    }
+
+    escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[character]);
     }
 
     createProductCard(product) {
         return `
             <div class="product-card">
-                <span class="product-emoji">${product.emoji}</span>
-                <h3 class="product-name">${product.name}</h3>
-                <span class="product-type ${product.type.toLowerCase()}">
-                    ${product.type}
+                <span class="product-emoji" aria-hidden="true">${this.escapeHtml(product.emoji)}</span>
+                <h3 class="product-name">${this.escapeHtml(product.name)}</h3>
+                <span class="product-type ${this.escapeHtml(product.type.toLowerCase())}">
+                    ${this.escapeHtml(product.type)}
                 </span>
                 <div class="product-details">
                     <div class="product-detail-item">
                         <span class="detail-label">Color:</span>
-                        ${product.color}
+                        ${this.escapeHtml(product.color)}
                         <span 
                             class="color-badge" 
                             style="background-color: ${this.getColorStyle(product.color)}"
                         ></span>
                     </div>
                     <div class="product-detail-item">
-                        <span class="detail-label">Calories:</span> ${product.calories} kcal
+                        <span class="detail-label">Calories:</span> ${this.escapeHtml(product.calories)} kcal
                     </div>
                     <div class="product-detail-item">
-                        <span class="detail-label">Vitamin C:</span> ${product.vitaminC}mg
+                        <span class="detail-label">Vitamin C:</span> ${this.escapeHtml(product.vitaminC)}mg
                     </div>
                 </div>
                 <div class="product-price">$${product.price.toFixed(2)}</div>

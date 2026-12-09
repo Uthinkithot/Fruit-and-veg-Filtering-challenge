@@ -7,7 +7,7 @@ A fully functional, real-time filtering web application for discovering and filt
 - **Real-Time Search**: Instantly filter fruits and vegetables by name
 - **Type Filtering**: Filter by Fruit or Vegetable categories
 - **Color Filtering**: Find produce by color (Red, Green, Yellow, Orange, Purple, White, Brown)
-- **Price Filtering**: Interactive price range slider (up to at least $5, or the highest product price)
+- **Price Filtering**: Interactive price range slider (up to at least $5, or the highest product price rounded up to the next $0.50)
 - **Clear Filters**: One-click button to reset all filters
 - **Live Results Counter**: See how many items match your filters
 - **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
@@ -77,7 +77,7 @@ Each item includes:
 - **Gradient Background**: Purple-to-purple gradient
 - **Grid Layout**: Responsive auto-fill grid (280px minimum)
 - **Hover Effects**: Smooth card elevation and color transitions
-- **Accessibility**: Proper semantic HTML and ARIA-ready
+- **Accessibility**: Labeled controls, visible keyboard focus, and live result updates
 
 ## 📱 Responsive Breakpoints
 
