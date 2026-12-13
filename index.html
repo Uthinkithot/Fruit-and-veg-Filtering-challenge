@@ -77,9 +77,20 @@
         <div id="noResults" class="no-results">
             <p>No items found. Try adjusting your filters!</p>
         </div>
+
+        <section class="faceswap">
+            <h2>🎬 Face Swap Music Video</h2>
+            <p>Load your own video (or one you have permission to edit) and swap faces for produce.</p>
+            <input type="file" id="fsFile" accept="video/*">
+            <select id="fsEmoji" class="filter-select"></select>
+            <p id="fsStatus"></p>
+            <video id="fsVideo" controls hidden></video>
+            <canvas id="fsCanvas"></canvas>
+        </section>
     </div>
 
     <script src="data.js"></script>
     <script src="app.js"></script>
+    <script src="faceswap.js"></script>
 </body>
 </html>

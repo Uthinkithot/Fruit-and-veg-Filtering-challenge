@@ -348,3 +348,5 @@ body {
         padding: 15px;
     }
 }
+.faceswap { margin-top: 40px; text-align: center; }
+.faceswap canvas { max-width: 100%; margin-top: 12px; border-radius: 8px; }

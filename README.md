@@ -12,6 +12,7 @@ A fully functional, real-time filtering web application for discovering and filt
 - **Live Results Counter**: See how many items match your filters
 - **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
 - **Smooth Animations**: Beautiful slide-in effects for product cards
+- **Face Swap Music Video**: Load a local video you have rights to and swap detected faces for a produce emoji (needs browser FaceDetector support, e.g. Chrome)
 - **Nutritional Info**: Displays calories and vitamin C content for each item
 
 ## 📋 What's Included
