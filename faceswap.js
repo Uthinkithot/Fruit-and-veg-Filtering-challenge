@@ -15,6 +15,19 @@ class FaceSwap {
             : null;
 
         PRODUCTS_DATA.forEach(p => this.emojiSelect.add(new Option(`${p.emoji} ${p.name}`, p.emoji)));
+        this.recordBtn = document.getElementById('fsRecord');
+        this.recorder = null;
+        this.audioInput = document.getElementById('fsAudio');
+        this.audio = new Audio();
+        this.trackSelect = document.getElementById('fsTrack');
+        this.trackSelect.addEventListener('change', () => this.loadTrack());
+        this.audio.loop = true;
+        this.audioInput.addEventListener('change', () => this.loadAudio());
+        this.video.addEventListener('play', () => this.audio.src && this.audio.play().catch(() => {}));
+        this.video.addEventListener('pause', () => this.audio.pause());
+        this.video.addEventListener('seeked', () => { this.audio.currentTime = this.video.currentTime; });
+        this.recordBtn.addEventListener('click', () => this.toggleRecording());
+        this.video.addEventListener('ended', () => this.stopRecording());
         this.fileInput.addEventListener('change', () => this.load());
         this.video.addEventListener('play', () => this.loop());
         if (!this.detector) {
@@ -30,8 +43,57 @@ class FaceSwap {
         this.video.addEventListener('loadedmetadata', () => {
             this.canvas.width = this.video.videoWidth;
             this.canvas.height = this.video.videoHeight;
+            this.recordBtn.disabled = !this.canvas.captureStream || !window.MediaRecorder;
             this.video.play().catch(() => {});
         }, { once: true });
+    }
+
+    loadTrack() {
+        this.audioInput.value = '';
+        this.setAudioSource(this.trackSelect.value);
+    }
+
+    setAudioSource(url) {
+        if (this.audio.src.startsWith('blob:')) URL.revokeObjectURL(this.audio.src);
+        this.audio.removeAttribute('src');
+        this.video.muted = !!url;
+        if (!url) return;
+        this.audio.src = url;
+        this.audio.currentTime = this.video.currentTime;
+        if (!this.video.paused) this.audio.play().catch(() => {});
+    }
+
+    loadAudio() {
+        const file = this.audioInput.files[0];
+        this.trackSelect.value = '';
+        this.setAudioSource(file ? URL.createObjectURL(file) : '');
+    }
+
+    toggleRecording() {
+        if (this.recorder) return this.stopRecording();
+        const stream = this.canvas.captureStream(30);
+        const source = this.audio.src ? this.audio : this.video;
+        const media = source.captureStream ? source.captureStream() : null;
+        if (media) media.getAudioTracks().forEach(t => stream.addTrack(t));
+        const chunks = [];
+        this.recorder = new MediaRecorder(stream);
+        this.recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+        this.recorder.onstop = () => {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(chunks, { type: this.recorder.mimeType }));
+            a.download = 'faceswap-video.webm';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            this.recorder = null;
+            this.recordBtn.textContent = '⏺ Record & download';
+        };
+        this.recorder.start();
+        this.recordBtn.textContent = '⏹ Stop & download';
+        if (this.video.paused) this.video.play().catch(() => {});
+    }
+
+    stopRecording() {
+        if (this.recorder && this.recorder.state !== 'inactive') this.recorder.stop();
     }
 
     async detect() {
