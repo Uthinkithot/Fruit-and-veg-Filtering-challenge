@@ -82,7 +82,15 @@
             <h2>🎬 Face Swap Music Video</h2>
             <p>Load your own video (or one you have permission to edit) and swap faces for produce.</p>
             <input type="file" id="fsFile" accept="video/*">
+            <select id="fsTrack" class="filter-select">
+                <option value="">🎵 No bundled track</option>
+                <option value="audio/veggie-groove.wav">Veggie Groove</option>
+                <option value="audio/fruity-beat.wav">Fruity Beat</option>
+                <option value="audio/salad-chill.wav">Salad Chill</option>
+            </select>
+            <label>🎵 Or upload: <input type="file" id="fsAudio" accept="audio/*"></label>
             <select id="fsEmoji" class="filter-select"></select>
+            <button id="fsRecord" type="button" disabled>⏺ Record &amp; download</button>
             <p id="fsStatus"></p>
             <video id="fsVideo" controls hidden></video>
             <canvas id="fsCanvas"></canvas>
